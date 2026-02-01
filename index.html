@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reader</title>
+
+    <style>
+        .reader-box {
+    width: 1200px;
+    max-width: 100%;
+        margin: 120px auto;
+        padding: 50px 60px;
+        background: rgba(0, 0, 0, 0.55);
+        border-radius: 12px;
+        backdrop-filter: blur(5px);
+        color: white;
+        font-size: 22px;
+        line-height: 1.7;
+        }
+        @media (max-width: 1200px) {
+    .reader-box {
+        width: 90%;
+    }
+}
+
+
+        .nav-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+        }
+
+        .nav-buttons button {
+            margin-left: 10px;
+            padding: 10px 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: #333;
+            color: white;
+        }
+
+        .nav-buttons button:hover {
+            background: #555;
+        }
+
+        #bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            transition: opacity 1s ease;
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="bg-layer"></div>
+
+    <div class="nav-buttons">
+        <button onclick="prevChapter()">Prev</button>
+        <button onclick="nextChapter()">Next</button>
+        <button onclick="location.href='home.html'">Home</button>
+
+    </div>
+
+    <div class="reader-box">
+
+    <div id="chapter-title"
+         style="font-weight:600; font-size:24px; margin-bottom:20px;">
+    </div>
+
+    <!-- Task 3: TOC placeholder (do not style yet) -->
+    <div id="toc"></div>
+
+    <p id="story-text"></p>
+
+</div>
+
+
+    <script>
+        let chapters = [];
+        let current = 0;
+
+
+        function displayChapter() {
+    if (chapters.length === 0) return;
+
+    document.getElementById("chapter-title").innerText =
+    chapters[current].title || ("Chapter " + (current + 1));
+
+    document.getElementById("story-text").innerText = chapters[current].text;
+
+    changeBackground(chapters[current].bg);
+}
+
+
+        function nextChapter() {
+            if (current < chapters.length - 1) {
+                current++;
+                displayChapter();
+            }
+        }
+
+        function prevChapter() {
+            if (current > 0) {
+                current--;
+                displayChapter();
+            }
+        }
+
+        function changeBackground(imagePath) {
+            const bg = document.getElementById("bg-layer");
+            bg.style.opacity = 0;
+
+            setTimeout(() => {
+                bg.style.backgroundImage = `url(${imagePath})`;
+                bg.style.opacity = 1;
+            }, 500);
+        }
+
+        async function loadStory() {
+    const params = new URLSearchParams(window.location.search);
+    let novel = params.get("novel") || 1;
+
+    const list = await fetch("stories/novels.json");
+const novels = await list.json();
+
+const novelData = novels.find(n => n.id == novel);
+const response = await fetch(novelData.file);
+
+    const data = await response.json();
+
+    chapters = data.chapters;
+    displayChapter();
+}
+loadStory();
+
+
+    </script>
+
+</body>
+</html>

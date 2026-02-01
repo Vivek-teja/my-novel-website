@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel Homepage</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            background: #181818;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #222;
+            height: 240px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+        }
+           body {
+    margin: 0;
+    padding: 0;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Toggle button */
+.toggle-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #181818;
+    position: fixed;
+    top: 0;
+    left: -220px; /* hidden by default */
+    transition: 0.3s ease;
+    padding-top: 60px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 20px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #333;
+    color: white;
+}
+
+/* Main content */
+.content {
+    padding: 80px 20px;
+}
+
+
+body {
+    margin-left: 200px; /* Push main content to the right */
+}
+.novel-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.novel-card {
+    width: 200px;
+    height: 280px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    padding: 15px;
+    transition: transform 0.2s ease;
+}
+
+.novel-card:hover {
+    transform: scale(1.05);
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <header>My Novel Website</header>
+
+    <div class="grid">
+        <div class="card">Novel 1</div>
+        <div class="card">Novel 2</div>
+        <div class="card">Novel 3</div>
+        <div class="card">Novel 4</div>
+        <div class="card">Novel 5</div>
+        <div class="card">Novel 6</div>
+    </div>
+       <button class="toggle-btn" onclick="toggleSidebar()">☰ Menu</button>
+
+<div class="sidebar" id="sidebar">
+    <a href="#">Home</a>
+    <a href="#">Library</a>
+    <a href="#">About</a>
+    <a href="#">Settings</a>
+</div>
+
+<div class="content">
+    <h1>My Novel Website</h1>
+    <p>Welcome to the homepage!</p>
+</div>
+<script>
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+
+    if (sidebar.style.left === "0px") {
+        sidebar.style.left = "-220px";  // hide
+    } else {
+        sidebar.style.left = "0px";     // show
+    }
+}
+</script>
+<div class="novel-list" id="novelList"></div>
+<script>
+async function loadNovels() {
+    const response = await fetch("stories/novels.json");
+    const novels = await response.json();
+
+    const container = document.getElementById("novelList");
+
+    novels.forEach(novel => {
+        const card = document.createElement("a");
+        card.href = `index.html?novel=${novel.id}`;
+        card.className = "novel-card";
+
+        card.innerHTML = `
+            <img src="${novel.cover}" class="novel-cover">
+            <div class="novel-title">${novel.title}</div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+loadNovels();
+</script>
+
+</body>
+</html>

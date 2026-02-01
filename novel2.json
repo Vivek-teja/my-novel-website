@@ -1,0 +1,17 @@
+{
+  "title": "The second Novel",
+  "description": "Short summary here.",
+  "author": "Anonymous",
+  "chapters": [
+    {
+      "title": "Chapter 1 – Arrival",
+      "text": "Chapter 1 text here...",
+      "bg": "images/bg3.jpeg"
+    },
+    {
+      "title": "Chapter 2 – The Signal",
+      "text": "Chapter 2 text here...",
+      "bg": "images/bg2.jpeg"
+    }
+  ]
+}

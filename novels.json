@@ -1,0 +1,21 @@
+[
+  {
+    "id": 1,
+    "title": "Frankenstein",
+    "cover": "covers/novel1.jpeg",
+    "file": "stories/novel1.json"
+  },
+  {
+    "id": 2,
+    "title": "Lost in the Crimson Forest",
+    "cover": "covers/novel1.jpeg",
+    "file": "stories/novel2.json"
+  },
+  {
+    "id": 3,
+    "title": "Starlight Rebellion",
+    "cover": "covers/novel1.jpeg",
+    "file": "stories/novel3.json"
+  }
+
+]
